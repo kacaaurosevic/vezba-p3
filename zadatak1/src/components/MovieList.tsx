@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect, useState} from "react";
+import MovieCard from "./MovieCard";
 
 type Movie = { id: string; name: string; director: string};
 
@@ -43,5 +44,18 @@ export default function MovieList() {
         handleFetch();
     }, []);
 
-    return <div></div>;
+    return (
+  <div>
+    {error && <p>{error}</p>}
+    {movies.map((movie) => (
+      <MovieCard
+        key={movie.id}
+        id={movie.id}
+        name={movie.name}
+        director={movie.director}
+        onDelete={handleDelete}
+      />
+    ))}
+  </div>
+);
 }
