@@ -20,3 +20,9 @@ export const reviews= pgTable("reviews", {
     text: varchar("text", {length:500}).notNull(),
     bookId: uuid("book_id").references(()=>books.id).notNull(),
 });
+
+export const movies= pgTable("movies" , {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: varchar("name", {length: 200}).notNull(),
+    director: varchar("director", {length: 150}).notNull(),
+})

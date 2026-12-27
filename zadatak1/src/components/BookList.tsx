@@ -44,6 +44,19 @@ export default function BookList() {
         handleFetch();
     }, []);
 
-    return <div></div>;
+    return (
+        <div>
+            {error && <p>{error}</p>}
+            {books.map((book) => (
+                <BookCard
+                    key={book.id}
+                    id={book.id}
+                    title={book.title}
+                    author={book.author}
+                    onDelete={handleDelete}
+                    />
+                ))}
+        </div>
+    );
 }
 
