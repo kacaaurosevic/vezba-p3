@@ -8,8 +8,26 @@ export async function GET(){
         const data= await db.select().from(movies);
         return NextResponse.json(data, {status: 200});
     }catch{
-        return NextResponse.json({error:" Greska pri ucitavanju filmova"},
+        return NextResponse.json({error:"Greska pri ucitavanju filmova"},
              {status:500});
     }
 
+}
+
+export async function POST (req: Request){
+    try{
+        const { name, director} = await req.json();
+
+        if (!name || !director) {
+            return NextResponse.json({error: "Nedostaju podaci"}, 
+                { status: 400});
+        }
+
+        const [created]=await db.insert(movies).values({name, director})
+        .returning();
+        return NextResponse.json(created, {status: 201});
+    }catch{
+        return NextResponse.json({error: "Greska pri cuvanju"}, 
+            {status:500})
+    }
 }
